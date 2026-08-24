@@ -1,0 +1,1894 @@
+/* ==========================================================================
+   CashKaro Brand Design Tokens & CSS Variables
+   ========================================================================== */
+:root {
+  --primary-color: #ff6034;        /* CashKaro Brand Coral-Red/Orange */
+  --primary-dark: #e04a20;
+  --primary-light: #fff0eb;
+  --accent-blue: #0036da;         /* CashKaro Accent Blue */
+  --accent-blue-light: #eef2ff;
+  
+  --success-green: #10b981;       /* Cashback Active Green */
+  --success-green-dark: #047857;
+  --success-bg: #ecfdf5;
+  
+  --warning-orange: #f59e0b;
+  --warning-bg: #fffbeb;
+  
+  --text-dark: #1e293b;           /* Neutral Slate Dark */
+  --text-medium: #64748b;
+  --text-light: #94a3b8;
+  --bg-light: #f8fafc;            /* Page Background */
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-display: 'Outfit', sans-serif;
+  
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-medium: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Resets & Base Styles
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: #0f172a; /* Dark background to showcase device on desktop */
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-medium);
+}
+
+/* ==========================================================================
+   Responsive Device Bezel Frame
+   ========================================================================== */
+.device-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px 0;
+}
+
+.device-frame {
+  position: relative;
+  width: 400px;
+  height: 840px;
+  background-color: #000000;
+  border-radius: 48px;
+  padding: 12px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 4px #27272a inset;
+  border: 4px solid #3f3f46;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Phone Bezel Buttons & Notch */
+.device-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 30px;
+  background-color: #000000;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  z-index: 1000;
+}
+
+.device-volume-up, .device-volume-down, .device-power-button {
+  position: absolute;
+  background-color: #27272a;
+  border-radius: 3px;
+}
+.device-volume-up { top: 180px; left: -10px; width: 6px; height: 50px; }
+.device-volume-down { top: 245px; left: -10px; width: 6px; height: 50px; }
+.device-power-button { top: 220px; right: -10px; width: 6px; height: 65px; }
+
+/* The simulated mobile screen container */
+.device-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-light);
+  border-radius: 36px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   Simulated Device UI Elements
+   ========================================================================== */
+.status-bar {
+  height: 38px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 24px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  z-index: 99;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.status-icon {
+  font-size: 16px !important;
+  color: var(--text-dark);
+}
+
+/* Mobile responsive override: strip phone frames on small devices */
+@media (max-width: 480px) {
+  body {
+    background-color: var(--bg-light);
+  }
+  .device-container {
+    padding: 0;
+  }
+  .device-frame {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .device-screen {
+    border-radius: 0;
+  }
+  .status-bar {
+    display: none; /* Hide simulated status bar on actual mobile device */
+  }
+  .device-notch, .device-volume-up, .device-volume-down, .device-power-button {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   CashKaro Header Style (Minimalist Redesign)
+   ========================================================================== */
+.app-header {
+  height: 56px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  box-shadow: var(--shadow-sm);
+  z-index: 98;
+}
+
+.header-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: var(--transition-fast);
+  opacity: 0;
+  pointer-events: none;
+}
+.header-action-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.header-action-btn:hover {
+  background-color: var(--bg-light);
+}
+.header-action-btn span {
+  font-size: 28px;
+}
+
+.header-logo-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 99;
+}
+
+.header-logo {
+  height: 22px;
+  max-width: 105px;
+  display: block;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: var(--text-dark);
+  border: 1.5px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: var(--transition-fast);
+}
+.profile-avatar:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border-color: rgba(255, 96, 52, 0.2);
+}
+
+/* ==========================================================================
+   Scrollable App Body Content
+   ========================================================================== */
+.app-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navigation Screen Blocks */
+.app-screen {
+  display: none;
+  flex-direction: column;
+  padding: 16px;
+  width: 100%;
+  animation: fadeIn var(--transition-medium);
+}
+.app-screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Screen 1: Redesigned Conversational Chat Mode UI
+   ========================================================================== */
+.app-screen.chat-mode {
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 16px 8px;
+  position: relative;
+}
+.app-screen.chat-mode.active {
+  display: flex;
+}
+
+/* Welcome empty chat canvas */
+.chat-welcome-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-grow: 1;
+  padding: 40px 10px 80px;
+  animation: fadeIn var(--transition-medium);
+}
+.chat-welcome-canvas.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  pointer-events: none;
+  display: none !important;
+}
+
+.welcome-header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px -1px rgba(255, 96, 52, 0.1);
+  border: 1px solid rgba(255, 96, 52, 0.1);
+}
+.welcome-header-icon span {
+  font-size: 26px !important;
+  color: var(--primary-color);
+}
+
+.chat-welcome-canvas .welcome-title {
+  font-family: var(--font-family-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.chat-welcome-canvas .welcome-subtitle {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-medium);
+  max-width: 90%;
+}
+
+/* Compact Suggestion Chips */
+.suggestion-chips-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 28px;
+}
+.suggestion-chips-container .chip-btn {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-dark);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+}
+.suggestion-chips-container .chip-btn:hover {
+  background-color: var(--primary-light);
+  border-color: rgba(255, 96, 52, 0.25);
+  transform: translateY(-1px);
+}
+.font-orange { color: #f97316 !important; }
+.font-blue { color: #2563eb !important; }
+.font-green { color: #16a34a !important; }
+
+/* ==========================================================================
+   Chat Stream Log View
+   ========================================================================== */
+.chat-thread {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0 120px; /* Leave height space for bottom composer + padding */
+}
+
+/* Chat bubble structures */
+.message-bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+  animation: slideBubble 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideBubble {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+  align-self: flex-end;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(255, 96, 52, 0.15);
+}
+
+.assistant-message {
+  align-self: flex-start;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Typing loading simulation bubble */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+}
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-light);
+  border-radius: 50%;
+  display: inline-block;
+  animation: typingBounce 1s infinite alternate;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0% { transform: translateY(0); opacity: 0.4; }
+  100% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Contextual Inline Match Deck */
+.chat-recommendations-deck {
+  width: 100%;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: slideBubble 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.chat-sort-header {
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Chat Composer (ChatGPT-style Bottom Entry Bar)
+   ========================================================================== */
+.chat-composer-outer {
+  position: absolute;
+  bottom: 32px; /* Lifted upward for comfortable safe-area breathing room (24-32px padding) */
+  left: 16px;
+  right: 16px;
+  z-index: 90;
+}
+.chat-composer-form {
+  background-color: #ffffff;
+  border-radius: 28px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  padding: 4px 6px 4px 10px;
+  gap: 6px;
+  transition: var(--transition-fast);
+}
+.chat-composer-form:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-lg), 0 0 0 2.5px rgba(255, 96, 52, 0.1);
+}
+
+.chat-composer-form input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-family-sans);
+  font-size: 13px;
+  color: var(--text-dark);
+  background: none;
+  padding: 8px 0;
+}
+.chat-composer-form input::placeholder {
+  color: var(--text-light);
+}
+
+/* Composer Buttons */
+.btn-composer-attach, .btn-composer-mic, .btn-composer-send {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-medium);
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.btn-composer-attach:hover, .btn-composer-mic:hover {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+.btn-composer-attach span, .btn-composer-mic span {
+  font-size: 20px !important;
+}
+
+.btn-composer-send {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+.btn-composer-send:hover {
+  background-color: var(--primary-dark);
+}
+.btn-composer-send span {
+  font-size: 16px !important;
+  color: #ffffff !important;
+  margin-left: 2px;
+}
+
+/* ==========================================================================
+   Filter & Sort Controls
+   ========================================================================== */
+.filter-sort-controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+  width: 100%;
+  background-color: #f1f5f9;
+  border-radius: 14px;
+  padding: 4px;
+}
+.control-btn {
+  flex: 1;
+  text-align: center;
+  background-color: transparent;
+  border: none;
+  padding: 7px 4px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  letter-spacing: 0.1px;
+}
+.control-btn:hover {
+  color: var(--text-dark);
+  background-color: rgba(255,255,255,0.6);
+}
+.control-btn.active {
+  background-color: #ffffff;
+  color: var(--primary-color);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10), 0 0 0 1px rgba(255,96,52,0.08);
+}
+.sort-btn-icon {
+  font-size: 13px !important;
+  flex-shrink: 0;
+}
+
+/* Price disclaimer text bar inside log */
+.price-disclaimer-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--accent-blue-light);
+  color: var(--accent-blue);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.price-disclaimer-badge span {
+  font-size: 14px !important;
+}
+
+/* ==========================================================================
+   Price Change Strip (above affected card, not inside it)
+   ========================================================================== */
+.price-change-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #fffbeb;
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 5px 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #92400e;
+  /* Visually "connects" to the card below */
+  margin-bottom: -2px;
+}
+.price-change-strip.cashback {
+  background-color: #f0fdf4;
+  border-color: rgba(16, 185, 129, 0.18);
+  color: var(--success-green-dark);
+}
+.price-change-strip-icon {
+  font-size: 14px !important;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Product Cards
+   ========================================================================== */
+.product-recommend-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: var(--transition-medium);
+  /* Ensure no internal overflow breaks layout */
+  min-width: 0;
+}
+/* When preceded by a change strip, flatten the top corners */
+.price-change-strip + .product-recommend-card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top-color: transparent;
+}
+.product-recommend-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(255, 96, 52, 0.22);
+}
+
+/* --- Top row: rank chip + cashback tag --- */
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 0;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-rank-chip {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.card-rank-chip.primary {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border: 1px solid rgba(255, 96, 52, 0.18);
+}
+.card-rank-chip.secondary {
+  background-color: var(--accent-blue-light);
+  color: var(--accent-blue);
+  border: 1px solid rgba(0, 54, 218, 0.12);
+}
+
+.card-cashback-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--success-green-dark);
+  background-color: var(--success-bg);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- Body row: image + info --- */
+.card-body-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px 12px;
+  min-width: 0;
+}
+
+.card-image-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #f1f5f9;
+}
+.card-product-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-product-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
+  /* Prevent overflow — truncate if needed */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-retailer-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+/* --- Price block --- */
+.card-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-effective-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.card-effective-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.card-effective-value {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.card-retail-cashback-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.card-retail-price {
+  font-size: 11px;
+  color: var(--text-light);
+  text-decoration: line-through;
+}
+.card-cashback-saving {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--success-green);
+}
+
+/* --- Reason text --- */
+.card-reason-text {
+  font-size: 11.5px;
+  color: var(--text-medium);
+  line-height: 1.4;
+  padding: 0 12px 10px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 8px;
+  margin: 0;
+}
+
+/* --- Action link footer --- */
+.card-action-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 7px 12px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary-color);
+  background-color: transparent;
+}
+.card-action-arrow {
+  font-size: 14px !important;
+  color: var(--primary-color);
+}
+.product-recommend-card:hover .card-action-link {
+  color: var(--primary-dark);
+}
+.product-recommend-card:hover .card-action-arrow {
+  color: var(--primary-dark);
+  transform: translateX(2px);
+  transition: transform var(--transition-fast);
+}
+
+/* Accordion */
+.why-these-accordion {
+  margin-bottom: 8px;
+}
+.accordion-details {
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.accordion-summary {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.accordion-summary::-webkit-details-marker {
+  display: none;
+}
+.summary-icon {
+  color: var(--primary-color);
+  margin-right: 6px;
+  font-size: 18px !important;
+}
+.summary-arrow {
+  margin-left: auto;
+  color: var(--text-medium);
+  transition: transform var(--transition-fast);
+}
+.accordion-details[open] .summary-arrow {
+  transform: rotate(180deg);
+}
+.accordion-content {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-color);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-medium);
+}
+.accordion-content p:not(:last-child) {
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   Screen 2: Product Detail UI
+   ========================================================================== */
+.detail-product-hero {
+  position: relative;
+  background-color: #ffffff;
+  height: 200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+.detail-hero-image {
+  max-height: 80%;
+  max-width: 80%;
+  object-fit: contain;
+}
+.detail-retailer-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background-color: var(--text-dark);
+  color: #ffffff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.detail-card-body {
+  flex-grow: 1;
+  margin-bottom: 80px; /* Space for the sticky button */
+}
+
+.detail-product-title {
+  font-family: var(--font-family-display);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+.detail-product-tagline {
+  font-size: 13px;
+  color: var(--text-medium);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.price-breakdown-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.breakdown-label {
+  color: var(--text-medium);
+}
+.breakdown-value {
+  color: var(--text-dark);
+}
+.breakdown-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 4px 0;
+}
+.highlight-row {
+  font-size: 15px;
+}
+.breakdown-label-main {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+.breakdown-value-main {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.recommend-checklist-section {
+  margin-bottom: 20px;
+}
+.section-title-small {
+  font-family: var(--font-family-display);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.checklist-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checklist-items li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-medium);
+  font-weight: 500;
+}
+.checklist-check {
+  font-size: 18px !important;
+  color: var(--success-green);
+}
+
+.tc-tracking-box {
+  background-color: var(--warning-bg);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+}
+.tc-tracking-box span {
+  font-size: 18px !important;
+  color: var(--warning-orange);
+  flex-shrink: 0;
+}
+.tc-tracking-box p {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-medium);
+}
+
+.sticky-cta-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 10px;
+  z-index: 50;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   Screen 3: Handoff Animation UI
+   ========================================================================== */
+.handoff-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 12px 20px;
+  flex-grow: 1;
+}
+
+.handoff-pulse-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.pulse-center {
+  width: 60px;
+  height: 60px;
+  background-color: var(--success-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.handoff-check {
+  font-size: 48px !important;
+  color: var(--success-green);
+}
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--success-green);
+  animation: pulse 1.5s infinite ease-out;
+  opacity: 0;
+}
+@keyframes pulse {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.handoff-title {
+  font-family: var(--font-family-display);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.handoff-cashback-badge {
+  background-color: var(--success-bg);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  padding: 10px 24px;
+  margin-bottom: 20px;
+  display: inline-flex;
+  flex-direction: column;
+}
+.handoff-cashback-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--success-green-dark);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.handoff-cashback-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--success-green-dark);
+}
+
+.handoff-sub {
+  font-size: 13px;
+  color: var(--text-medium);
+  margin-bottom: 16px;
+}
+
+.handoff-loader-bar {
+  width: 80%;
+  height: 6px;
+  background-color: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.handoff-loader-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--success-green);
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+.handoff-info-box {
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  text-align: left;
+  max-width: 90%;
+}
+.handoff-info-box span {
+  font-size: 18px !important;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+.handoff-info-box p {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-medium);
+}
+
+/* ==========================================================================
+   Screen 4: Success / Tracking Board UI
+   ========================================================================== */
+.success-header {
+  text-align: center;
+  padding: 8px 0 16px;
+}
+.success-icon-badge {
+  width: 48px;
+  height: 48px;
+  background-color: var(--success-bg);
+  color: var(--success-green);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+.success-icon-badge span {
+  font-size: 24px !important;
+}
+.success-title {
+  font-family: var(--font-family-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+.success-subtitle {
+  font-size: 11px;
+  color: var(--text-medium);
+}
+
+.success-summary-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.summary-line span {
+  color: var(--text-medium);
+}
+.summary-line strong {
+  color: var(--text-dark);
+}
+
+.lifecycle-section {
+  margin-bottom: 20px;
+}
+
+/* Lifecycle Timeline styling */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  padding-left: 8px;
+  margin-top: 10px;
+}
+.timeline-item {
+  position: relative;
+  padding-left: 24px;
+  padding-bottom: 20px;
+}
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--border-color);
+}
+.timeline-item:last-child::before {
+  display: none;
+}
+
+/* Timeline Markers */
+.timeline-marker {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* State modifiers */
+.timeline-item.done::before {
+  background-color: var(--success-green);
+}
+.timeline-item.done .timeline-marker {
+  background-color: var(--success-green);
+  border-color: var(--success-green);
+  width: 16px;
+  height: 16px;
+  left: -1px;
+}
+.timeline-item.done .timeline-marker span {
+  font-size: 11px !important;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.timeline-item.active .timeline-marker {
+  border-color: var(--primary-color);
+  width: 16px;
+  height: 16px;
+  left: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timeline-spinner {
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(255, 96, 52, 0.1);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s infinite linear;
+}
+
+.timeline-content h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+.timeline-item.done .timeline-content h4 {
+  color: var(--success-green-dark);
+}
+.timeline-item.active .timeline-content h4 {
+  color: var(--primary-color);
+}
+
+.timeline-content .time {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-medium);
+  margin-bottom: 4px;
+}
+.timeline-content .desc {
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+.timeline-item.done .timeline-content .desc,
+.timeline-item.active .timeline-content .desc {
+  color: var(--text-medium);
+}
+
+/* Bottom Navigation styles removed to support standalone full height AI space */
+
+/* ==========================================================================
+   Shared Action Buttons & Component Utils
+   ========================================================================== */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font-family-sans);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+  box-shadow: 0 2px 4px rgba(255, 96, 52, 0.2);
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+.btn-primary span {
+  font-size: 18px;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-family-sans);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+}
+.btn-secondary:hover {
+  background-color: var(--bg-light);
+  border-color: var(--text-light);
+}
+
+/* Layout Utilities */
+.w-full { width: 100%; }
+.margin-top-lg { margin-top: 24px; }
+.pt-sm { padding-top: 8px; }
+.border-top-dash { border-top: 1px dashed var(--border-color); }
+.font-medium { font-weight: 500; }
+.font-bold { font-weight: 700; }
+.flex-1 { flex: 1; }
+.flex-2 { flex: 2; }
+.text-success { color: var(--success-green) !important; }
+.text-warning { color: var(--warning-orange) !important; }
+.text-info { color: var(--accent-blue) !important; }
+.flex-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.icon-info-small {
+  font-size: 14px !important;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Chats Screen Styles
+   ========================================================================== */
+.history-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.btn-new-chat-history {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+}
+.btn-new-chat-history:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+.btn-new-chat-history span.material-icons-round {
+  font-size: 14px !important;
+}
+
+.chat-history-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding-bottom: 32px;
+}
+
+.history-group-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-group-title {
+  font-family: var(--font-family-display);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.history-rows-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background-color: #fafafa;
+  overflow: hidden;
+}
+
+.history-chat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-decoration: none;
+  text-align: left;
+}
+.history-chat-row:not(:last-child) {
+  border-bottom: 1px solid var(--border-color);
+}
+.history-chat-row:hover {
+  background-color: #f4f4f5;
+}
+
+.history-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.history-row-icon {
+  color: var(--text-light);
+  font-size: 18px !important;
+  flex-shrink: 0;
+}
+.history-chat-row:hover .history-row-icon {
+  color: var(--primary-color);
+}
+
+.history-row-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.history-row-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-row-subtitle {
+  font-size: 10.5px;
+  color: var(--text-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-row-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.history-row-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-light);
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+.history-row-delete-btn:hover {
+  color: var(--error-red);
+  background-color: rgba(239, 68, 68, 0.08);
+}
+.history-row-delete-btn span {
+  font-size: 18px !important;
+}
+
+.history-row-arrow {
+  color: var(--text-light);
+  font-size: 16px !important;
+  transition: var(--transition-fast);
+}
+.history-chat-row:hover .history-row-arrow {
+  color: var(--primary-color);
+  transform: translateX(2px);
+}
+
+.chats-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-medium);
+}
+.chats-empty-state .empty-icon {
+  font-size: 48px !important;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+.chats-empty-state h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+.chats-empty-state p {
+  font-size: 11.5px;
+  color: var(--text-medium);
+  max-width: 220px;
+  line-height: 1.4;
+}
+
+/* In-line Save button styling */
+.btn-save-intent {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-medium);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+.btn-save-intent:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: var(--primary-light);
+}
+.btn-save-intent.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}
+.btn-save-intent.active:hover {
+  background-color: var(--primary-dark);
+}
+.btn-save-intent span {
+  font-size: 15px !important;
+}
+
+/* Refresh state indicator */
+.refresh-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  background-color: var(--accent-blue-light);
+  padding: 8px 12px;
+  border-radius: 12px;
+  align-self: flex-start;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 54, 218, 0.15);
+}
+
+.refresh-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid rgba(0, 54, 218, 0.1);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.8s infinite linear;
+}
+
+/* price-alert-banner replaced by .price-change-strip — see Product Cards section */
+
+/* Product card group wrapper (strip + card paired together) */
+.product-card-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Space between groups in the recommendations list */
+#inline-product-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Home Screen Previous Shopping Conversations Styles
+   ========================================================================== */
+.chat-previous-shopping-section {
+  margin-top: 14px; /* Spacing between suggestion chips and section: 12-16px */
+  width: 100%;
+  max-width: 320px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.previous-section-title {
+  font-family: var(--font-family-display);
+  font-size: 15px; /* Section title: 15-16px */
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0;
+  white-space: nowrap; /* Keep on one line */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previous-section-sub {
+  font-size: 11px; /* Supporting text: 11-12px */
+  color: var(--text-medium);
+  margin: 2px 0 10px 0;
+  white-space: nowrap; /* Keep on one line */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.previous-cards-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color); /* Subtle boundaries */
+  background-color: transparent;
+}
+
+/* Compact list item row styling: 44-50px height */
+.previous-intent-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px; /* Row height: 44-50px */
+  background-color: transparent;
+  border: none;
+  transition: var(--transition-fast);
+  cursor: pointer;
+  text-decoration: none;
+}
+.previous-intent-card:not(:last-child) {
+  border-bottom: 1px solid var(--border-color); /* Subtle divider between rows */
+}
+
+.previous-card-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.previous-card-bookmark-emoji {
+  font-size: 14px;
+  display: inline-block;
+  line-height: 1;
+}
+
+.previous-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.previous-card-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previous-card-subtitle {
+  font-size: 9.5px;
+  color: var(--text-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previous-card-action-arrow {
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 700;
+  transition: var(--transition-fast);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.previous-intent-card:hover .previous-card-action-arrow {
+  color: var(--primary-color);
+  transform: translateX(2px);
+}
+
+.previous-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  background-color: transparent;
+}
+
+.previous-empty-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-medium);
+}
+
+.previous-empty-desc {
+  font-size: 10px;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+/* Conversational Save Search Prompt styles */
+.save-prompt-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 12px 14px;
+  max-width: 280px;
+  margin-top: 8px;
+  align-self: flex-start;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.save-prompt-title {
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.save-prompt-sub {
+  font-size: 10.5px;
+  color: var(--text-medium);
+  line-height: 1.4;
+}
+
+.save-prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn-prompt-save {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border: 1px solid rgba(255, 96, 52, 0.15);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-prompt-save:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-prompt-cancel {
+  background: none;
+  border: none;
+  color: var(--text-medium);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 4px;
+  transition: var(--transition-fast);
+}
+
+.btn-prompt-cancel:hover {
+  color: var(--text-dark);
+}
+
+.save-confirm-message {
+  font-size: 11.5px;
+  color: var(--success-green-dark);
+  font-weight: 600;
+  text-align: left;
+}
